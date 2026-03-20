@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Sense — A Skin Health Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6EE;
+    --sand: #E8D5B0;
+    --tan: #C9A96E;
+    --brown: #8B6914;
+    --dark-brown: #3D2B0F;
+    --olive: #6B6135;
+    --green: #4A7C59;
+    --green-light: #7BB08A;
+    --yellow: #F0C040;
+    --orange: #E08020;
+    --red: #C03020;
+    --white: #FFFDF8;
+    --uv-0: #4A7C59;
+    --uv-1: #7BB08A;
+    --uv-2: #F0C040;
+    --uv-3: #E08020;
+    --uv-4: #C03020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark-brown);
+    overflow-x: hidden;
+  }
+
+  /* ===== BLOB BACKGROUNDS ===== */
+  .blob-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .blob {
+    position: absolute; border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    opacity: 0.18;
+  }
+  .blob-1 { width: 500px; height: 400px; background: var(--tan); top: -100px; left: -150px; }
+  .blob-2 { width: 350px; height: 300px; background: var(--brown); top: 20px; right: -80px; border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; }
+  .blob-3 { width: 400px; height: 350px; background: var(--olive); bottom: 0; left: -100px; border-radius: 70% 30% 50% 50% / 40% 60% 40% 60%; }
+  .blob-4 { width: 300px; height: 250px; background: var(--tan); bottom: 50px; right: -50px; border-radius: 50% 50% 30% 70% / 60% 40% 70% 30%; }
+
+  /* ===== SCREENS ===== */
+  .screen { 
+    display: none; position: relative; z-index: 1;
+    min-height: 100vh;
+    width: 100%;
+  }
+  .screen.active { 
+    display: flex; flex-direction: column;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== LANDING ===== */
+  #screen-landing {
+    align-items: center; justify-content: center;
+    text-align: center; padding: 60px 40px;
+  }
+  .landing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 10vw, 100px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 0.95;
+    color: var(--dark-brown);
+    margin-bottom: 12px;
+  }
+  .landing-title span { color: var(--tan); }
+  .landing-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+  .landing-by {
+    font-size: 14px;
+    color: var(--olive);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+  .sun-glow {
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, #FFE082 0%, #FFB300 40%, rgba(255,179,0,0) 75%);
+    border-radius: 50%;
+    margin: 0 auto 40px;
+    position: relative;
+    animation: pulse-sun 3s ease-in-out infinite;
+  }
+  .sun-glow::before {
+    content: '☀';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+  }
+  @keyframes pulse-sun {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,179,0,0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 0 40px 20px rgba(255,179,0,0.15); }
+  }
+  .btn-primary {
+    background: var(--dark-brown);
+    color: var(--cream);
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 18px 52px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary:hover {
+    background: var(--brown);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(61,43,15,0.25);
+  }
+  .landing-desc {
+    max-width: 460px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--olive);
+    margin: 0 auto 40px;
+  }
+
+  /* ===== CHARACTER SELECT ===== */
+  #screen-character {
+    align-items: center; justify-content: center;
+    padding: 60px 40px; text-align: center;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 900;
+    color: var(--dark-brown);
+    margin-bottom: 10px;
+  }
+  .section-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--brown);
+    margin-bottom: 40px;
+  }
+  .char-cards {
+    display: flex; gap: 40px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 50px;
+  }
+  .char-card {
+    background: var(--white);
+    border: 3px solid transparent;
+    border-radius: 24px;
+    padding: 36px 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 200px;
+    box-shadow: 0 4px 20px rgba(61,43,15,0.08);
+  }
+  .char-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(61,43,15,0.15); }
+  .char-card.selected { border-color: var(--brown); background: #FDF0D8; }
+  .char-emoji { font-size: 64px; margin-bottom: 12px; display: block; }
+  .char-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; color: var(--dark-brown); }
+  .char-desc { font-size: 13px; color: var(--olive); margin-top: 4px; }
+
+  /* ===== LEVEL HEADER ===== */
+  .level-header {
+    background: var(--dark-brown);
+    color: var(--cream);
+    padding: 20px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .level-badge {
+    background: var(--tan);
+    color: var(--dark-brown);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+  .level-title-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 700;
+    flex: 1; text-align: center;
+  }
+
+  /* ===== UV METER ===== */
+  .uv-meter-container {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 16px 24px;
+    min-width: 250px;
+    box-shadow: 0 4px 16px rgba(61,43,15,0.1);
+  }
+  .uv-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--olive); margin-bottom: 8px; font-weight: 600; }
+  .uv-track {
+    width: 100%; height: 16px;
+    background: linear-gradient(to right, var(--uv-0), var(--uv-1), var(--uv-2), var(--uv-3), var(--uv-4));
+    border-radius: 8px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .uv-pointer {
+    position: absolute; top: -6px;
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 14px solid var(--dark-brown);
+    transform: translateX(-50%);
+    transition: left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .uv-emojis {
+    display: flex; justify-content: space-between;
+    font-size: 16px; margin-top: 6px;
+  }
+
+  /* ===== SCENARIO ===== */
+  #screen-scenario {
+    padding: 0;
+  }
+  #screen-scenario.active {
+    flex-direction: column;
+  }
+  .scenario-body {
+    flex: 1; display: flex; gap: 0;
+    min-height: calc(100vh - 80px);
+  }
+  .scenario-left {
+    flex: 1; padding: 48px 52px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .scenario-right {
+    width: 380px; background: var(--dark-brown);
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px; flex-shrink: 0;
+  }
+  .scenario-num {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--tan); font-weight: 600; margin-bottom: 8px;
+  }
+  .scenario-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    line-height: 1.1; color: var(--dark-brown);
+    margin-bottom: 20px;
+  }
+  .scenario-story {
+    font-size: 17px; line-height: 1.8; color: var(--olive);
+    max-width: 540px; margin-bottom: 36px;
+  }
+  .choices-label {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; font-size: 20px;
+    color: var(--brown); margin-bottom: 16px;
+  }
+  .choices-grid {
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 540px;
+  }
+  .choice-btn {
+    background: var(--white);
+    border: 2px solid var(--sand);
+    border-radius: 14px;
+    padding: 16px 22px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--dark-brown);
+    text-align: left;
+    transition: all 0.25s ease;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--brown);
+    background: #FDF0D8;
+    transform: translateX(6px);
+  }
+  .choice-btn.correct { border-color: var(--green); background: #EBF5EE; }
+  .choice-btn.wrong { border-color: var(--red); background: #FBEEEC; }
+  .choice-btn:disabled { cursor: default; }
+  .choice-letter {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--sand); color: var(--dark-brown);
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.25s;
+  }
+  .choice-btn.correct .choice-letter { background: var(--green); color: white; }
+  .choice-btn.wrong .choice-letter { background: var(--red); color: white; }
+
+  /* Scene illustration area */
+  .scene-illustration {
+    width: 100%; max-width: 300px;
+    text-align: center;
+  }
+  .scene-emoji-big { font-size: 100px; display: block; margin-bottom: 20px; line-height: 1; }
+  .scene-caption {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: var(--sand); font-size: 18px; line-height: 1.5;
+  }
+  .character-shown {
+    font-size: 72px; display: block; margin-bottom: 8px;
+    animation: bounce-char 2s ease-in-out infinite;
+  }
+  @keyframes bounce-char {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ===== FEEDBACK ===== */
+  .feedback-panel {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-top: 24px;
+    max-width: 540px;
+    border-left: 5px solid var(--green);
+    box-shadow: 0 8px 30px rgba(61,43,15,0.1);
+    animation: slideUp 0.4s ease;
+  }
+  .feedback-panel.bad { border-left-color: var(--red); }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--dark-brown);
+  }
+  .feedback-text { font-size: 15px; line-height: 1.7; color: var(--olive); }
+  .feedback-fact {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--sand);
+    font-size: 13px; font-style: italic;
+    color: var(--brown);
+  }
+  .feedback-uv-change {
+    margin-top: 14px;
+    font-weight: 600; font-size: 15px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .uv-delta { font-size: 20px; }
+
+  .btn-next {
+    background: var(--brown);
+    color: white;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 50px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+  }
+  .btn-next:hover {
+    background: var(--dark-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(61,43,15,0.2);
+  }
+
+  /* ===== LEVEL SUMMARY ===== */
+  #screen-summary {
+    align-items: center; justify-content: center;
+    padding: 60px 40px; text-align: center;
+  }
+  .summary-meter-big {
+    margin: 30px auto;
+    max-width: 500px;
+  }
+  .summary-meter-track {
+    height: 28px;
+    background: linear-gradient(to right, var(--uv-0), var(--uv-1), var(--uv-2), var(--uv-3), var(--uv-4));
+    border-radius: 14px; position: relative; margin-bottom: 10px;
+  }
+  .summary-pointer {
+    position: absolute; top: -8px;
+    width: 0; height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 18px solid var(--dark-brown);
+    transform: translateX(-50%);
+    transition: left 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .summary-emojis { display: flex; justify-content: space-between; font-size: 24px; }
+  .summary-score-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--brown); margin-bottom: 6px;
+  }
+  .summary-quote {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 36px;
+    max-width: 560px;
+    margin: 20px auto 30px;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--dark-brown);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(61,43,15,0.08);
+  }
+  .summary-quote::before {
+    content: '"'; font-size: 80px; color: var(--sand);
+    position: absolute; top: -10px; left: 16px;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .summary-cite { font-size: 13px; color: var(--olive); margin-top: 10px; font-style: normal; }
+
+  /* ===== ABCDE MINIGAME ===== */
+  #screen-abcde {
+    align-items: center; justify-content: center;
+    padding: 60px 40px; text-align: center; flex-direction: column;
+  }
+  .abcde-intro {
+    max-width: 600px; margin: 0 auto 36px;
+    font-size: 17px; line-height: 1.7; color: var(--olive);
+  }
+  .abcde-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 700px;
+    margin: 0 auto 30px;
+  }
+  .abcde-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 16px rgba(61,43,15,0.08);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .abcde-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 36px;
+    color: var(--brown);
+  }
+  .abcde-word { font-weight: 700; font-size: 17px; color: var(--dark-brown); }
+  .abcde-desc { font-size: 13px; color: var(--olive); line-height: 1.5; }
+
+  .mole-game-area {
+    max-width: 600px; width: 100%;
+    margin: 0 auto;
+  }
+  .mole-instructions {
+    font-size: 16px; color: var(--olive); margin-bottom: 20px;
+  }
+  .mole-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-bottom: 24px;
+  }
+  .mole-card {
+    background: var(--white);
+    border: 3px solid var(--sand);
+    border-radius: 16px; padding: 20px 16px;
+    cursor: pointer; transition: all 0.25s;
+    text-align: center;
+  }
+  .mole-card:hover:not(.answered) { border-color: var(--brown); transform: scale(1.04); }
+  .mole-card.correct-choice { border-color: var(--green); background: #EBF5EE; }
+  .mole-card.wrong-choice { border-color: var(--red); background: #FBEEEC; }
+  .mole-img { width: 80px; height: 80px; margin: 0 auto 8px; display: block; }
+  .mole-tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 10px;
+    border-radius: 10px; margin-top: 6px; display: inline-block;
+  }
+  .mole-tag.benign { background: #EBF5EE; color: var(--green); }
+  .mole-tag.concern { background: #FBEEEC; color: var(--red); }
+  .mole-game-feedback {
+    font-size: 16px; font-weight: 600;
+    padding: 12px 20px; border-radius: 12px;
+    margin-bottom: 16px; display: none;
+  }
+  .mole-game-feedback.show { display: block; }
+  .mole-game-feedback.correct { background: #EBF5EE; color: var(--green); }
+  .mole-game-feedback.wrong { background: #FBEEEC; color: var(--red); }
+
+  /* ===== FINAL SCREEN ===== */
+  #screen-final {
+    align-items: center; justify-content: center;
+    padding: 60px 40px; text-align: center;
+  }
+  .final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900; color: var(--dark-brown);
+    margin-bottom: 10px; line-height: 1.1;
+  }
+  .final-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; font-size: 22px;
+    color: var(--brown); margin-bottom: 30px;
+  }
+  .final-stats {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 40px;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: 20px; padding: 24px 32px;
+    box-shadow: 0 4px 20px rgba(61,43,15,0.08);
+    min-width: 140px;
+  }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; font-weight: 900;
+    color: var(--brown);
+  }
+  .stat-label { font-size: 13px; color: var(--olive); margin-top: 4px; }
+  .final-grade {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; font-weight: 900;
+    line-height: 1;
+    margin: 20px 0;
+  }
+  .tips-panel {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px 36px;
+    max-width: 560px;
+    text-align: left;
+    box-shadow: 0 4px 20px rgba(61,43,15,0.08);
+    margin: 20px auto;
+  }
+  .tips-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 22px;
+    color: var(--dark-brown); margin-bottom: 14px;
+  }
+  .tip-item {
+    display: flex; gap: 12px;
+    font-size: 15px; line-height: 1.6;
+    color: var(--olive); margin-bottom: 10px;
+  }
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    height: 4px;
+    background: var(--sand);
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--tan);
+    transition: width 0.5s ease;
+  }
+
+  /* DNA minigame */
+  .dna-game-area {
+    max-width: 600px; margin: 0 auto; width: 100%;
+  }
+  .dna-strands {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-bottom: 24px;
+  }
+  .dna-strand {
+    background: var(--white);
+    border-radius: 16px; padding: 24px;
+    border: 3px solid var(--sand);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .dna-strand:hover:not(.answered) { border-color: var(--brown); transform: scale(1.02); }
+  .dna-strand.correct-choice { border-color: var(--green); background: #EBF5EE; }
+  .dna-strand.wrong-choice { border-color: var(--red); background: #FBEEEC; }
+  .dna-visual { font-size: 40px; margin-bottom: 10px; display: block; }
+  .dna-label { font-size: 15px; font-weight: 600; color: var(--dark-brown); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .scenario-body { flex-direction: column-reverse; }
+    .scenario-right { width: 100%; height: 200px; }
+    .scenario-left { padding: 32px 24px; }
+    .level-header { padding: 16px 24px; }
+    .mole-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    font-size: 13px; color: var(--tan); margin-top: 20px;
+    animation: fadeFloat 2s ease-in-out infinite;
+  }
+  @keyframes fadeFloat {
+    0%, 100% { opacity: 0.5; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(4px); }
+  }
+
+  /* Nav dots */
+  .nav-dots {
+    position: fixed; right: 20px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 8px;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--sand);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .nav-dot.active { background: var(--brown); transform: scale(1.4); }
+
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--sand);
+    color: var(--dark-brown);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="blob-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+
+<!-- ==================== LANDING ==================== -->
+<div id="screen-landing" class="screen active">
+  <div class="sun-glow"></div>
+  <div class="landing-title">SKIN<br><span>SENSE</span></div>
+  <div class="landing-sub">A Skin Health Journey</div>
+  <div class="landing-by">By Anvitha Aluri</div>
+  <p class="landing-desc">
+    Follow Toby through childhood to older age, making sun protection decisions at every stage of life — and discover how your choices shape your skin health story.
+  </p>
+  <button class="btn-primary" onclick="goTo('screen-character')">Begin the Journey →</button>
+  <div class="scroll-hint">↓ 4 life stages · 11 scenarios · Real science</div>
+</div>
+
+<!-- ==================== CHARACTER SELECT ==================== -->
+<div id="screen-character" class="screen">
+  <div style="padding: 60px 40px; text-align: center; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <div class="tag-pill">Choose Your Character</div>
+    <h2 class="section-title">Who will you follow?</h2>
+    <p class="section-subtitle">Displayed as children at first — they grow with you</p>
+    <div class="char-cards">
+      <div class="char-card" onclick="selectChar('toby', this)">
+        <span class="char-emoji">🧒</span>
+        <div class="char-name">Toby</div>
+        <div class="char-desc">Male · adventurous</div>
+      </div>
+      <div class="char-card" onclick="selectChar('ellie', this)">
+        <span class="char-emoji">👧</span>
+        <div class="char-name">Ellie</div>
+        <div class="char-desc">Female · curious</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="btn-start-game" style="opacity:0.4; pointer-events:none;" onclick="startGame()">Let's Go →</button>
+  </div>
+</div>
+
+<!-- ==================== SCENARIO SCREEN ==================== -->
+<div id="screen-scenario" class="screen">
+  <div class="level-header">
+    <span class="level-badge" id="level-badge"></span>
+    <span class="level-title-text" id="scenario-header-title"></span>
+    <div class="uv-meter-container">
+      <div class="uv-label">☀ UV Exposure Meter</div>
+      <div class="uv-track">
+        <div class="uv-pointer" id="uv-pointer"></div>
+      </div>
+      <div class="uv-emojis">😊 😐 😑 😟 😢</div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="scenario-body">
+    <div class="scenario-left">
+      <div class="scenario-num" id="scenario-num">Scenario 1 of 3</div>
+      <div class="tag-pill" id="scenario-tag"></div>
+      <h2 class="scenario-title" id="scenario-title"></h2>
+      <p class="scenario-story" id="scenario-story"></p>
+      <div class="choices-label">What should they do?</div>
+      <div class="choices-grid" id="choices-grid"></div>
+      <div id="feedback-area"></div>
+    </div>
+    <div class="scenario-right">
+      <div class="scene-illustration">
+        <span class="character-shown" id="char-emoji-shown">🧒</span>
+        <div class="scene-emoji-big" id="scene-emoji">⛺</div>
+        <div class="scene-caption" id="scene-caption"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LEVEL SUMMARY ==================== -->
+<div id="screen-summary" class="screen">
+  <div class="tag-pill" id="summary-level-tag"></div>
+  <h2 class="section-title" id="summary-title">Level I: Child</h2>
+  <p class="section-subtitle">End-of-Level Summary</p>
+  <div class="summary-meter-big">
+    <div class="uv-label" style="text-align:left; margin-bottom:10px; font-size:13px; letter-spacing:2px;">FINAL UV EXPOSURE THIS LEVEL</div>
+    <div class="summary-meter-track">
+      <div class="summary-pointer" id="summary-pointer"></div>
+    </div>
+    <div class="summary-emojis">😊 😄 😐 😟 😢</div>
+  </div>
+  <p class="summary-score-label" id="summary-score-label">Your UV exposure was low. Great choices!</p>
+  <div class="summary-quote" id="summary-quote"></div>
+  <button class="btn-primary" id="btn-next-level" onclick="nextLevel()">Continue →</button>
+</div>
+
+<!-- ==================== ABCDE MINI-GAME ==================== -->
+<div id="screen-abcde" class="screen">
+  <div class="tag-pill">Level IV · Mini-Game</div>
+  <h2 class="section-title">The ABCDE Rule</h2>
+  <p class="section-subtitle">Dermatology Clinic with Tobias</p>
+  <p class="abcde-intro">
+    Tobias visits a dermatologist who teaches him the ABCDE technique to identify suspicious moles. Learn the rule, then test yourself!
+  </p>
+  <div class="abcde-grid">
+    <div class="abcde-card">
+      <div class="abcde-letter">A</div>
+      <div class="abcde-word">Asymmetry</div>
+      <div class="abcde-desc">One half doesn't match the other half</div>
+    </div>
+    <div class="abcde-card">
+      <div class="abcde-letter">B</div>
+      <div class="abcde-word">Border</div>
+      <div class="abcde-desc">Irregular, ragged, or blurred edges</div>
+    </div>
+    <div class="abcde-card">
+      <div class="abcde-letter">C</div>
+      <div class="abcde-word">Color</div>
+      <div class="abcde-desc">Multiple shades — not a consistent color</div>
+    </div>
+    <div class="abcde-card">
+      <div class="abcde-letter">D</div>
+      <div class="abcde-word">Diameter</div>
+      <div class="abcde-desc">Larger than 6mm (about a pencil eraser)</div>
+    </div>
+    <div class="abcde-card">
+      <div class="abcde-letter">E</div>
+      <div class="abcde-word">Evolving</div>
+      <div class="abcde-desc">Changing in size, shape, or color over time</div>
+    </div>
+  </div>
+  <div class="mole-game-area">
+    <p class="mole-instructions">Look at each spot below. Is it <strong>likely benign</strong> or <strong>needs attention</strong> (possible melanoma)?</p>
+    <div class="mole-cards" id="mole-cards"></div>
+    <div class="mole-game-feedback" id="mole-feedback"></div>
+    <button class="btn-primary" id="btn-mole-next" style="display:none;" onclick="finishABCDE()">Continue to Diagnosis →</button>
+  </div>
+</div>
+
+<!-- ==================== FINAL SCREEN ==================== -->
+<div id="screen-final" class="screen">
+  <div class="final-grade" id="final-grade">🌟</div>
+  <h2 class="final-title" id="final-title">Well Done!</h2>
+  <div class="final-subtitle" id="final-subtitle">You completed Skin Sense</div>
+  <div class="final-stats" id="final-stats"></div>
+
+  <!-- DIAGNOSIS PANEL -->
+  <div id="diagnosis-panel" style="max-width:580px; width:100%; margin: 0 auto 24px;"></div>
+
+  <!-- INSURANCE & STATS PANEL -->
+  <div class="tips-panel" style="max-width:580px;">
+    <div class="tips-title">💰 Prevention Pays — Insurance & Health Economics</div>
+    <div style="font-size:14px; line-height:1.7; color:var(--olive); margin-bottom:14px;">
+      Consistent sun protection isn't just good for your skin — it can save thousands of dollars in healthcare costs and reduce your insurance premiums.
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:16px;">
+      <div style="background:var(--cream); border-radius:12px; padding:14px 16px; border:1px solid var(--sand);">
+        <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--brown);">$343K+</div>
+        <div style="font-size:12px; color:var(--olive); margin-top:3px;">Average lifetime treatment cost for advanced melanoma per patient</div>
+      </div>
+      <div style="background:var(--cream); border-radius:12px; padding:14px 16px; border:1px solid var(--sand);">
+        <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--brown);">$8.1B</div>
+        <div style="font-size:12px; color:var(--olive); margin-top:3px;">Annual cost of skin cancer treatment in the U.S. — the most expensive cancer to treat nationwide</div>
+      </div>
+      <div style="background:var(--cream); border-radius:12px; padding:14px 16px; border:1px solid var(--sand);">
+        <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--brown);">1 in 5</div>
+        <div style="font-size:12px; color:var(--olive); margin-top:3px;">Americans will develop skin cancer by age 70 — making it the most common cancer in the U.S.</div>
+      </div>
+      <div style="background:var(--cream); border-radius:12px; padding:14px 16px; border:1px solid var(--sand);">
+        <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--brown);">~$20/yr</div>
+        <div style="font-size:12px; color:var(--olive); margin-top:3px;">Average annual cost of quality sunscreen — a fraction of the cost of treating skin damage</div>
+      </div>
+    </div>
+    <div style="font-size:13px; font-style:italic; color:var(--brown); background:var(--cream); border-radius:10px; padding:12px 16px; border-left:3px solid var(--tan);">
+      🏥 <strong>Insurance impact:</strong> Many health insurers now offer premium discounts and HSA/FSA benefits for preventative care including dermatology screenings and SPF products. Patients with a documented history of sun protection and regular skin checks have lower rates of costly skin cancer surgeries, directly reducing long-term out-of-pocket costs and insurance risk scores.
+    </div>
+  </div>
+
+  <div class="tips-panel" style="max-width:580px;">
+    <div class="tips-title">Key Sun Protection Tips</div>
+    <div class="tip-item"><span class="tip-icon">🧴</span><span>Apply SPF 30+ every day — even on cloudy days. Up to 80% of UV rays penetrate clouds.</span></div>
+    <div class="tip-item"><span class="tip-icon">🔁</span><span>Reapply sunscreen every 2 hours, especially after swimming or sweating.</span></div>
+    <div class="tip-item"><span class="tip-icon">🧢</span><span>Wear UPF-rated clothing — UPF protects from both UVA and UVB rays.</span></div>
+    <div class="tip-item"><span class="tip-icon">🚗</span><span>Use UV window screens in your car — skin cancer is more common on drivers' left sides.</span></div>
+    <div class="tip-item"><span class="tip-icon">🔍</span><span>Do monthly ABCDE self-checks and see a dermatologist annually after age 40.</span></div>
+    <div class="tip-item"><span class="tip-icon">🏖️</span><span>Watch out for sand, water, and snow — they reflect UV rays and intensify exposure.</span></div>
+  </div>
+  <button class="btn-primary" style="margin-top: 30px; margin-bottom: 60px;" onclick="resetGame()">Play Again →</button>
+</div>
+
+<script>
+// ===========================
+// GAME DATA
+// ===========================
+const SCENARIOS = [
+  // LEVEL I - CHILD
+  {
+    level: 1, levelName: "Level I", levelTag: "Level I — Child (5–12)",
+    num: 1, total: 3,
+    title: "Summer Camp Morning",
+    story: "Toby heads out of his tent at summer camp, ready to conquer the day's activities. His friends are urging him to come quickly — but he remembers his mom told him to wear a hat and sunscreen. What should he do?",
+    sceneEmoji: "⛺", sceneCaption: "Summer Camp in the Mountains",
+    choices: [
+      { text: "Apply SPF 50 only", uv: +1.5, good: false, feedback: "Sunscreen alone helps, but without a hat, UV rays still reach your head and shoulders. Don't forget to reapply!" },
+      { text: "Wear only a hat, no sunscreen", uv: +1, good: false, feedback: "A hat helps protect your head and face, but exposed skin still absorbs UV rays without sunscreen." },
+      { text: "Apply SPF 50 AND wear a hat", uv: 0, good: true, feedback: "Perfect! The best protection combines sunscreen AND physical barriers like hats. UPF-rated clothing protects from both UVA and UVB rays, while SPF only blocks UVB." },
+      { text: "Skip everything and run to friends", uv: +2, good: false, feedback: "Yikes! No protection means steady UV exposure throughout the day — especially risky for young skin." }
+    ],
+    fact: "UPF measures both UVB and UVA rays, while SPF measures only UVB. (Skin Cancer Foundation)",
+    summaryQuote: "",
+    badgeColor: "#4A7C59"
+  },
+  {
+    level: 1, levelName: "Level I", levelTag: "Level I — Child (5–12)",
+    num: 2, total: 3,
+    title: "Pool Day with the Family",
+    story: "A few summers later, Toby is at the pool eager to cannonball in! His mom is distracted talking to a friend. Should he apply sunscreen first, or just dive in?",
+    sceneEmoji: "🏊", sceneCaption: "Backyard Pool on a Sunny Day",
+    choices: [
+      { text: "Best time ever — no sunscreen!", uv: +2.5, good: false, feedback: "Chlorine in pool water dries out skin and makes it more sensitive to UV rays. No protection + water reflection = significant UV exposure." },
+      { text: "Grab the closest sunscreen (non-waterproof) and stay in shade", uv: +1, good: false, feedback: "Non-waterproof sunscreen washes off after just an hour in water. It's better than nothing, but waterproof is the right choice for swimming." },
+      { text: "Find waterproof sunscreen and apply before getting in", uv: 0, good: true, feedback: "Excellent! Waterproof sunscreen stays effective longer in water. Remember: even waterproof formulas need reapplication after 80 minutes of swimming." }
+    ],
+    fact: "Chlorine interacts with the oils on your skin, disrupting its delicate balance, leading to irritation and dryness — making skin more sensitive to sun exposure. (Schmidt)",
+    summaryQuote: "",
+    badgeColor: "#4A7C59"
+  },
+  {
+    level: 1, levelName: "Level I", levelTag: "Level I — Child (5–12)",
+    num: 3, total: 3,
+    title: "Cloudy Day at the Playground",
+    story: "Bored on a gloomy September day, Toby wants to head to the playground with his dog. The sky is full of clouds — surely UV rays can't get through all those clouds, right? What should Toby do?",
+    sceneEmoji: "🛝", sceneCaption: "A Cloudy Autumn Day",
+    choices: [
+      { text: "Head straight out — clouds = no sun!", uv: +2, good: false, feedback: "Dangerous myth! Up to 80% of UV rays penetrate through clouds. The 'broken-cloud effect' can even enhance UV radiation by reflecting and scattering it." },
+      { text: "Apply some sunscreen, then head out", uv: +0.5, good: true, feedback: "Smart thinking! Sunscreen on a cloudy day is still important. You're still getting some UV exposure, but far less than if you had none at all." }
+    ],
+    fact: "Studies show up to 80% of UV rays can penetrate through clouds. The 'broken-cloud effect' can even enhance UV radiation by reflecting and scattering it. (Summit View Dermatology)",
+    summaryQuote: "Severe sunburns, especially during childhood or adolescence, are associated with a higher risk of developing melanoma. (Cooper, Krishnamurthy)",
+    badgeColor: "#4A7C59"
+  },
+  // LEVEL II - TEEN
+  {
+    level: 2, levelName: "Level II", levelTag: "Level II — Teen (13–18)",
+    num: 1, total: 3,
+    title: "3PM Soccer Practice",
+    story: "Toby made the high school soccer team! Walking out for afternoon practice, seeing the full sun, he debates how to protect himself. His morning sunscreen wore off hours ago. What should he do?",
+    sceneEmoji: "⚽", sceneCaption: "High School Soccer Practice",
+    choices: [
+      { text: "Reapply sunscreen right before practice", uv: +0.5, good: true, feedback: "Smart! Reapplying before the game is key. Athletes get intense sun exposure — direct sun for hours with limited shade available, which predisposes them to sunburn and chronic damage." },
+      { text: "Skip reapplication — applied it this morning!", uv: +2, good: false, feedback: "Morning sunscreen is long gone by 3PM. SPF breaks down within 2 hours and from sweat. Athletes in the sun without reapplication accumulate significant UV damage." },
+      { text: "Wear long sleeves only (no sunscreen)", uv: +1, good: false, feedback: "Long sleeves protect covered skin but leave the face exposed. Face skin is thin and particularly vulnerable to UV damage." },
+      { text: "Wear long sleeves AND reapply sunscreen", uv: 0, good: true, feedback: "Maximum protection! Combining UPF-rated clothing with sunscreen reapplication is the gold standard for outdoor athletes." }
+    ],
+    fact: "Solar exposure, for long hours and often at peak times with limited shade available, predisposes athletes to episodic sunburn and chronic damage. (Gilaberte et al.)",
+    summaryQuote: "",
+    badgeColor: "#7BB08A"
+  },
+  {
+    level: 2, levelName: "Level II", levelTag: "Level II — Teen (13–18)",
+    num: 2, total: 3,
+    title: "Pool Party",
+    story: "Toby gets invited to a friend's 16th birthday pool party! When he arrives, everyone is using tanning oils. Toby packed sunscreen but feels conflicted. Should he blend in with tanning culture?",
+    sceneEmoji: "🎉", sceneCaption: "Friend's Birthday Pool Party",
+    choices: [
+      { text: "Use my sunscreen — I packed it for a reason", uv: 0, good: true, feedback: "Confident choice! Using the protection you prepared is exactly right. UV damage accumulates throughout life — starting early makes a huge difference." },
+      { text: "Borrow tanning oil to fit in", uv: +3, good: false, feedback: "Tanning oils amplify the sun's effects — they are designed to increase UV absorption, not protect from it. This is one of the most damaging choices for skin health." },
+      { text: "Put nothing on at all", uv: +2, good: false, feedback: "No protection means full UV exposure. Over time, unprotected sun time in adolescence significantly increases lifetime skin cancer risk." }
+    ],
+    fact: "One third of both adolescents and adults report sunbathing. On average, about 20% of adolescents report ever-using artificial UV tanning devices with 15% currently using them. (Dennis et al.)",
+    summaryQuote: "",
+    badgeColor: "#7BB08A"
+  },
+  {
+    level: 2, levelName: "Level II", levelTag: "Level II — Teen (13–18)",
+    num: 3, total: 3,
+    title: "Outdoor Concert",
+    story: "On his 18th birthday, Toby gets surprise tickets to his favorite band's outdoor concert! He packed spray sunscreen for easy reapplication — but worries reapplying will interrupt his experience. What should he do?",
+    sceneEmoji: "🎸", sceneCaption: "Outdoor Concert at Sunset",
+    choices: [
+      { text: "Take a minute to reapply", uv: 0, good: true, feedback: "A minute of reapplication protects hours of fun! Spray sunscreen makes this easy without missing much of the concert." },
+      { text: "Enjoy the concert — don't reapply at all", uv: +2, good: false, feedback: "Hours outdoors at a concert in summer heat means significant UV exposure without reapplication. The initial SPF protection wears off in about 2 hours." },
+      { text: "Reapply only at the very end when people are leaving", uv: +1.5, good: false, feedback: "Too late — most exposure happens during the event, not at the end. Reapplication timing matters: every 2 hours, or more often if sweating." }
+    ],
+    fact: "Sunscreen should be reapplied every two hours, especially after swimming or sweating, as the SPF factor decreases over time. (Chien)",
+    summaryQuote: "The greatest sun exposure occurs until adolescence. Teenagers know of the risks of sun exposure, but have inappropriate photoprotection practices. (Andreola et al.)",
+    badgeColor: "#7BB08A"
+  },
+  // LEVEL III - ADULT
+  {
+    level: 3, levelName: "Level III", levelTag: "Level III — Adult (19–40)",
+    num: 1, total: 3,
+    title: "Daily Work Commute",
+    story: "Toby — now going by Tobias — just landed a government engineering job. The commute is 40 minutes in morning sun. He's conflicted about what protection he actually needs in a car. What should Tobias do?",
+    sceneEmoji: "🚗", sceneCaption: "Morning Commute in the Sun",
+    choices: [
+      { text: "Apply sunscreen before leaving", uv: +0.5, good: false, feedback: "Good start! But sunscreen alone only partially protects from UV rays that pass through car windows. UVA rays penetrate glass especially well." },
+      { text: "Sunscreen AND UV window screens", uv: 0, good: true, feedback: "The ultimate combination! Sunscreen on skin plus UV-filtering window screens blocks nearly all UV exposure during the commute. This is the gold standard." },
+      { text: "Use UV protective window screens only", uv: +0.5, good: false, feedback: "Window screens help reduce UV, but some rays still pass through. Pairing with sunscreen gives complete coverage." },
+      { text: "Drive with no protection at all", uv: +2, good: false, feedback: "Dangerous routine! In the U.S., melanoma and nonmelanoma skin cancers are more common on the LEFT side of the body — exactly where drivers get the most window sun exposure." }
+    ],
+    fact: "In the U.S., melanoma and nonmelanoma skin cancers are more common on the left side, since drivers are most directly exposed through a window on their left side. (Skin Cancer Foundation)",
+    summaryQuote: "",
+    badgeColor: "#F0C040"
+  },
+  {
+    level: 3, levelName: "Level III", levelTag: "Level III — Adult (19–40)",
+    num: 2, total: 3,
+    title: "Hiking Trip With Friends",
+    story: "Tobias and college friends are hiking a national park in peak summer. He's at the store deciding what to buy. The altitude increases UV intensity exponentially. What method should he choose?",
+    sceneEmoji: "🏔️", sceneCaption: "National Park Summer Hike",
+    choices: [
+      { text: "Reapply SPF regularly during the hike", uv: +0.5, good: true, feedback: "Great! Reapplying SPF throughout a long hike is essential. High altitude amplifies UV exposure — every 1000m gained increases UV radiation by about 10%." },
+      { text: "Wear a hat and long sleeves", uv: +0.5, good: true, feedback: "Smart! Physical protection prevents hot-spot burns on shoulders and nose, which are common on hikes. Combine with sunscreen for best results." },
+      { text: "Apply once and forget to reapply", uv: +1.5, good: false, feedback: "Initial application wears off and sun protection decays exponentially — especially during active sweating on a hike. Reapplication is critical." },
+      { text: "Spend extra time photographing in direct sun", uv: +2.5, good: false, feedback: "Prolonged, direct exposure at altitude is a significant risk. UV radiation increases exponentially with altitude — not linearly." }
+    ],
+    fact: "As altitude increases, UV radiation does not increase linearly, but exponentially. Each incremental increase in altitude leads to a disproportionately larger increase in UV exposure. (Seitz)",
+    summaryQuote: "",
+    badgeColor: "#F0C040"
+  },
+  {
+    level: 3, levelName: "Level III", levelTag: "Level III — Adult (19–40)",
+    num: 3, total: 3,
+    title: "Beach Getaway in Cabo",
+    story: "Tobias has a solo beach trip in Cabo! He heard water reflects UV rays and amplifies exposure. He rushes to the beach — what's the best protection plan?",
+    sceneEmoji: "🏖️", sceneCaption: "Beach in Cabo, Mexico",
+    choices: [
+      { text: "Sit under an umbrella + reapply SPF every 2 hours", uv: 0, good: true, feedback: "Perfect strategy! Umbrella shade reduces direct UV and the regular SPF reapplication handles reflected UV from sand and water. Best beach routine." },
+      { text: "Use only SPF 15 once", uv: +1.5, good: false, feedback: "SPF 15 only blocks about 93% of UVB rays, and applying it just once means it wears off. At a sunny beach, this leaves significant UV exposure." },
+      { text: "Stay in direct sunlight all day", uv: +2.5, good: false, feedback: "Water reflects UV rays — you're getting exposure from both above AND below. UV intensity is much higher near water, triggering a burn warning." },
+      { text: "Tan intentionally with no protection", uv: +3, good: false, feedback: "The highest risk scenario. Intentional tanning with no protection in a high-UV, high-reflection environment leads to significant UV skin damage." }
+    ],
+    fact: "Watch out for bright surfaces, like sand, water and snow, which reflect UV and increase exposure. (US EPA)",
+    summaryQuote: "UV is epidemiologically and molecularly linked to the three most common types of skin cancer — basal cell carcinoma, squamous cell carcinoma and malignant melanoma — which together affect more than a million Americans annually. (D'Orazio et al.)",
+    badgeColor: "#F0C040"
+  }
+];
+
+const LEVEL_SUMMARIES = {
+  1: {
+    title: "Level I: Child (5–12)",
+    tag: "Level I Complete",
+    nextLabel: "Advance to Teen Years →",
+    quote: "Severe sunburns, especially during childhood or adolescence, are associated with a higher risk of developing melanoma.",
+    cite: "(Cooper, Krishnamurthy)"
+  },
+  2: {
+    title: "Level II: Teen (13–18)",
+    tag: "Level II Complete",
+    nextLabel: "Advance to Adult Years →",
+    quote: "The greatest sun exposure occurs until adolescence and this is the only factor involved in photocarcinogenesis subject to modification with photoprotection. Teenagers know of the risks but have inappropriate photoprotection practices.",
+    cite: "(Andreola et al.)"
+  },
+  3: {
+    title: "Level III: Adult (19–40)",
+    tag: "Level III Complete",
+    nextLabel: "Advance to Older Adult →",
+    quote: "UV is epidemiologically and molecularly linked to the three most common types of skin cancer, basal cell carcinoma, squamous cell carcinoma and malignant melanoma, which together affect more than a million Americans annually.",
+    cite: "(D'Orazio et al.)"
+  }
+};
+
+const MOLE_SVGS = {
+  benign1: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="40" rx="22" ry="20" fill="#5C3317"/></svg>`,
+  concern1: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40 18 C55 14, 68 24, 65 38 C63 50, 70 60, 58 65 C46 70, 30 68, 22 58 C14 48, 18 30, 28 23 Z" fill="#2C1A0E"/><path d="M36 22 C44 20, 50 26, 48 34 C46 40, 52 46, 45 50" stroke="#6B3A1F" stroke-width="2" fill="none" opacity="0.5"/></svg>`,
+  benign2: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="42" rx="14" ry="18" fill="#A0785A" transform="rotate(-10 40 42)"/></svg>`,
+  concern2: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M42 16 C58 18, 66 32, 62 46 C58 58, 44 66, 30 62 C18 58, 14 44, 18 32 C22 20, 30 14, 42 16 Z" fill="#1A0A04"/><circle cx="52" cy="28" r="6" fill="#4A1E0A" opacity="0.7"/><circle cx="30" cy="50" r="4" fill="#3B1508" opacity="0.6"/></svg>`,
+  benign3: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="40" rx="18" ry="16" fill="#C49A6C" opacity="0.85"/></svg>`,
+  concern3: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M44 14 C62 16, 70 34, 64 50 C58 64, 40 72, 26 64 C12 56, 12 36, 22 24 C30 14, 32 12, 44 14 Z" fill="#3D1F08"/><path d="M30 28 C40 24, 54 30, 56 42 C58 52, 50 60, 40 60" stroke="#7A3A10" stroke-width="1.5" fill="none" opacity="0.4"/><circle cx="48" cy="46" r="5" fill="#1A0804" opacity="0.6"/></svg>`,
+};
+
+const MOLE_QUESTIONS = [
+  {
+    svg: MOLE_SVGS.benign1,
+    desc: "Round, uniform dark brown spot, 4mm, same color throughout, symmetric",
+    correct: "benign",
+    explanation: "This mole shows none of the ABCDE warning signs — it's symmetric, has regular borders, consistent color, small diameter, and hasn't changed."
+  },
+  {
+    svg: MOLE_SVGS.concern1,
+    desc: "Asymmetric spot with ragged edges, multiple shades of brown and black, 8mm diameter",
+    correct: "concern",
+    explanation: "Warning! This spot has Asymmetry, irregular Borders, multiple Colors, and a Diameter greater than 6mm — multiple ABCDE flags."
+  },
+  {
+    svg: MOLE_SVGS.benign2,
+    desc: "Flat, light tan oval spot, 3mm, even border, consistent coloring",
+    correct: "benign",
+    explanation: "A benign freckle — symmetric, small diameter under 6mm, uniform light color, and regular borders."
+  },
+  {
+    svg: MOLE_SVGS.concern2,
+    desc: "A spot that has been growing rapidly over the past few months, changing in both size and color",
+    correct: "concern",
+    explanation: "The 'E' in ABCDE — Evolving. Any mole that changes in size, shape, or color over time is a concern and needs dermatologist evaluation."
+  },
+  {
+    svg: MOLE_SVGS.benign3,
+    desc: "Small symmetric mole, 2mm, light brown, smooth edges, unchanged for years",
+    correct: "benign",
+    explanation: "Classic benign mole — all ABCDE criteria are within normal range. No action needed, just continue monitoring."
+  },
+  {
+    svg: MOLE_SVGS.concern3,
+    desc: "Dark, irregularly-shaped mark with multiple colors including blue-black hues, 7mm",
+    correct: "concern",
+    explanation: "Multiple red flags: irregular shape (Asymmetry), uneven Border, multiple Colors including blue-black, and Diameter over 6mm. See a dermatologist promptly."
+  }
+];
+
+// ===========================
+// GAME STATE
+// ===========================
+let state = {
+  character: 'toby',
+  charEmoji: '🧒',
+  uvScore: 0, // 0 to 10
+  currentScenarioIndex: 0,
+  currentLevel: 1,
+  answeredCorrectly: 0,
+  totalAnswered: 0,
+  moleScore: 0,
+  moleAnswered: 0,
+  abcdeDone: false
+};
+
+// ===========================
+// NAVIGATION
+// ===========================
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===========================
+// CHARACTER SELECT
+// ===========================
+function selectChar(char, el) {
+  document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.character = char;
+  state.charEmoji = char === 'toby' ? '🧒' : '👧';
+  const btn = document.getElementById('btn-start-game');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+}
+
+function startGame() {
+  state.uvScore = 0;
+  state.currentScenarioIndex = 0;
+  state.currentLevel = 1;
+  state.answeredCorrectly = 0;
+  state.totalAnswered = 0;
+  loadScenario(0);
+  goTo('screen-scenario');
+}
+
+// ===========================
+// SCENARIO ENGINE
+// ===========================
+function getCharEmoji(level) {
+  const chars = {
+    toby: { 1: '🧒', 2: '👦', 3: '👨', 4: '👴' },
+    ellie: { 1: '👧', 2: '👩‍🦱', 3: '👩', 4: '👩‍🦳' }
+  };
+  return chars[state.character][level] || '🧒';
+}
+
+function loadScenario(index) {
+  const s = SCENARIOS[index];
+  if (!s) return;
+
+  // Update character emoji for current level
+  state.charEmoji = getCharEmoji(s.level);
+
+  document.getElementById('level-badge').textContent = s.levelName;
+  document.getElementById('scenario-header-title').textContent = s.title;
+  document.getElementById('scenario-num').textContent = `Scenario ${s.num} of ${s.total}`;
+  document.getElementById('scenario-tag').textContent = s.levelTag;
+  document.getElementById('scenario-title').textContent = s.title;
+  document.getElementById('scenario-story').textContent = s.story;
+  document.getElementById('scene-emoji').textContent = s.sceneEmoji;
+  document.getElementById('scene-caption').textContent = s.sceneCaption;
+  document.getElementById('char-emoji-shown').textContent = state.charEmoji;
+  document.getElementById('feedback-area').innerHTML = '';
+
+  // Progress
+  const totalScenarios = SCENARIOS.length + 1; // +1 for abcde
+  const pct = (index / totalScenarios) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // Build choices
+  const grid = document.getElementById('choices-grid');
+  grid.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  s.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-letter">${letters[i]}</span> ${c.text}`;
+    btn.onclick = () => handleChoice(i, s, btn);
+    grid.appendChild(btn);
+  });
+
+  updateUVMeter();
+}
+
+function handleChoice(choiceIndex, scenario, clickedBtn) {
+  const choice = scenario.choices[choiceIndex];
+  const allBtns = document.querySelectorAll('.choice-btn');
+
+  // Disable all
+  allBtns.forEach(b => b.disabled = true);
+
+  // Mark clicked
+  if (choice.good) {
+    clickedBtn.classList.add('correct');
+    state.answeredCorrectly++;
+  } else {
+    clickedBtn.classList.add('wrong');
+    // highlight the best choice
+    allBtns.forEach((b, i) => {
+      if (scenario.choices[i].good) b.classList.add('correct');
+    });
+  }
+
+  // Update UV
+  state.uvScore = Math.min(10, state.uvScore + choice.uv);
+  state.totalAnswered++;
+  updateUVMeter();
+
+  // Show feedback
+  const isGood = choice.good;
+  const area = document.getElementById('feedback-area');
+  const uvChangeText = choice.uv === 0
+    ? '<span class="uv-delta">✅</span> UV meter unchanged — excellent protection!'
+    : choice.uv <= 0.5
+    ? '<span class="uv-delta">📈</span> UV meter rose slightly'
+    : choice.uv <= 1.5
+    ? '<span class="uv-delta">📈</span> UV meter rose moderately'
+    : '<span class="uv-delta">🔺</span> UV meter rose significantly!';
+
+  area.innerHTML = `
+    <div class="feedback-panel ${isGood ? '' : 'bad'}">
+      <div class="feedback-heading">${isGood ? '✅ Great choice!' : '⚠️ Not the best choice'}</div>
+      <div class="feedback-text">${choice.feedback}</div>
+      ${scenario.fact ? `<div class="feedback-fact">💡 ${scenario.fact}</div>` : ''}
+      <div class="feedback-uv-change">${uvChangeText}</div>
+      <button class="btn-next" onclick="advanceScenario()">Next →</button>
+    </div>
+  `;
+}
+
+function advanceScenario() {
+  const current = SCENARIOS[state.currentScenarioIndex];
+  const nextIndex = state.currentScenarioIndex + 1;
+  const next = SCENARIOS[nextIndex];
+
+  // Check if level changed
+  if (!next || next.level !== current.level) {
+    // Show level summary
+    showLevelSummary(current.level);
+  } else {
+    state.currentScenarioIndex = nextIndex;
+    loadScenario(nextIndex);
+  }
+}
+
+function showLevelSummary(level) {
+  const data = LEVEL_SUMMARIES[level];
+  document.getElementById('summary-level-tag').textContent = data.tag;
+  document.getElementById('summary-title').textContent = data.title;
+  document.getElementById('btn-next-level').textContent = data.nextLabel;
+
+  // Update summary meter
+  setTimeout(() => {
+    const pct = Math.min(95, (state.uvScore / 10) * 100);
+    document.getElementById('summary-pointer').style.left = Math.max(3, pct) + '%';
+  }, 200);
+
+  // Score label
+  const labels = [
+    "Perfect sun protection! Outstanding choices. ☀️",
+    "Great sun awareness! Only minor exposure. 🌤️",
+    "Decent protection — room to improve. ⛅",
+    "High UV exposure accumulated this level. ☁️",
+    "Significant UV damage from poor protection choices. 🌩️"
+  ];
+  const labelIndex = Math.min(4, Math.floor(state.uvScore / 2));
+  document.getElementById('summary-score-label').textContent = labels[labelIndex];
+
+  const q = document.getElementById('summary-quote');
+  q.innerHTML = `${data.quote}<div class="summary-cite">${data.cite}</div>`;
+
+  state.currentLevel = level;
+  goTo('screen-summary');
+}
+
+function nextLevel() {
+  const nextScenarioIndex = state.currentScenarioIndex + 1;
+  const next = SCENARIOS[nextScenarioIndex];
+
+  if (!next) {
+    // All regular levels done — go to ABCDE mini-game
+    loadABCDE();
+    goTo('screen-abcde');
+  } else {
+    state.currentScenarioIndex = nextScenarioIndex;
+    loadScenario(nextScenarioIndex);
+    goTo('screen-scenario');
+  }
+}
+
+// ===========================
+// UV METER
+// ===========================
+function updateUVMeter() {
+  const pct = Math.min(95, (state.uvScore / 10) * 100);
+  document.getElementById('uv-pointer').style.left = Math.max(3, pct) + '%';
+}
+
+// ===========================
+// ABCDE MINI-GAME
+// ===========================
+function loadABCDE() {
+  state.moleScore = 0;
+  state.moleAnswered = 0;
+  const container = document.getElementById('mole-cards');
+  container.innerHTML = '';
+  document.getElementById('mole-feedback').classList.remove('show');
+  document.getElementById('btn-mole-next').style.display = 'none';
+
+  // Show 4 random moles
+  const shuffled = [...MOLE_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 4);
+
+  shuffled.forEach((mole, i) => {
+    const card = document.createElement('div');
+    card.className = 'mole-card';
+    card.id = 'mole-' + i;
+    card.innerHTML = `
+      <div class="mole-img">${mole.svg}</div>
+      <div style="font-size:13px; color:var(--olive); line-height:1.5;">${mole.desc}</div>
+      <div style="display:flex; gap:8px; margin-top:12px; justify-content:center;">
+        <button onclick="answerMole(${i}, 'benign', this)" style="background:var(--green-light); color:white; border:none; padding:8px 16px; border-radius:20px; cursor:pointer; font-weight:600; font-size:13px;">Likely Benign</button>
+        <button onclick="answerMole(${i}, 'concern', this)" style="background:var(--red); color:white; border:none; padding:8px 16px; border-radius:20px; cursor:pointer; font-weight:600; font-size:13px;">Needs Attention</button>
+      </div>
+    `;
+    card.dataset.correct = mole.correct;
+    card.dataset.explanation = mole.explanation;
+    container.appendChild(card);
+  });
+}
+
+function answerMole(index, answer, btn) {
+  const card = document.getElementById('mole-' + index);
+  if (card.classList.contains('answered')) return;
+  card.classList.add('answered');
+
+  const correct = card.dataset.correct;
+  const explanation = card.dataset.explanation;
+  const allBtns = card.querySelectorAll('button');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (answer === correct) {
+    card.classList.add('correct-choice');
+    state.moleScore++;
+  } else {
+    card.classList.add('wrong-choice');
+  }
+
+  state.moleAnswered++;
+
+  // Show running feedback
+  const fb = document.getElementById('mole-feedback');
+  fb.className = `mole-game-feedback show ${answer === correct ? 'correct' : 'wrong'}`;
+  fb.textContent = (answer === correct ? '✅ Correct! ' : '❌ Not quite. ') + explanation;
+
+  if (state.moleAnswered >= 4) {
+    setTimeout(() => {
+      document.getElementById('btn-mole-next').style.display = 'inline-block';
+    }, 500);
+  }
+}
+
+function finishABCDE() {
+  showFinalScreen();
+}
+
+// ===========================
+// FINAL SCREEN
+// ===========================
+function showFinalScreen() {
+  const uvFinal = state.uvScore;
+  const correct = state.answeredCorrectly;
+  const total = state.totalAnswered;
+  const mole = state.moleScore;
+
+  let grade, gradeEmoji, title, subtitle;
+  const pct = correct / total;
+
+  if (pct >= 0.8 && uvFinal <= 3) {
+    gradeEmoji = '🌟'; grade = 'Sun Champion'; title = 'Skin Sense Master!';
+    subtitle = 'Outstanding choices across all life stages.';
+  } else if (pct >= 0.6 && uvFinal <= 6) {
+    gradeEmoji = '☀️'; grade = 'Sun Savvy'; title = 'Great Skin Awareness!';
+    subtitle = 'You made mostly healthy choices. Keep learning!';
+  } else if (pct >= 0.4) {
+    gradeEmoji = '⛅'; grade = 'Learning'; title = 'Keep Improving!';
+    subtitle = 'You gained important knowledge about skin protection.';
+  } else {
+    gradeEmoji = '🌩️'; grade = 'Sun Risk'; title = 'Time to Rethink!';
+    subtitle = 'Review the tips below to better protect your skin.';
+  }
+
+  document.getElementById('final-grade').textContent = gradeEmoji;
+  document.getElementById('final-title').textContent = title;
+  document.getElementById('final-subtitle').textContent = subtitle;
+
+  const statsEl = document.getElementById('final-stats');
+  const uvColor = uvFinal <= 2 ? '#4A7C59' : uvFinal <= 5 ? '#E08020' : '#C03020';
+  statsEl.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-val" style="color:${uvColor}">${uvFinal.toFixed(1)}</div>
+      <div class="stat-label">UV Exposure Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">${correct}/${total}</div>
+      <div class="stat-label">Best Choices Made</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">${mole}/4</div>
+      <div class="stat-label">ABCDE Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="font-size:28px">${grade}</div>
+      <div class="stat-label">Rating</div>
+    </div>
+  `;
+
+  // Diagnosis based on UV score
+  let diagnosisHTML = '';
+  if (uvFinal <= 2) {
+    diagnosisHTML = `
+      <div style="background:#EBF5EE; border:2px solid var(--green); border-radius:20px; padding:28px 32px; text-align:left;">
+        <div style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--green); margin-bottom:8px;">🟢 Diagnosis: Healthy Skin</div>
+        <div style="font-size:15px; line-height:1.7; color:var(--dark-brown);">
+          Based on your lifetime choices, your skin shows excellent health markers. Your cumulative UV exposure was very low, meaning you've significantly reduced your risk of premature aging, sunburn damage, and skin cancer. <strong>No treatment needed</strong> — just maintain your healthy habits. Annual dermatology check-ups are still recommended as a precaution after age 40.
+        </div>
+        <div style="margin-top:12px; font-size:13px; color:var(--green); font-weight:600;">✅ Recommended: Continue SPF 30+ daily, annual skin checks, monthly ABCDE self-exams.</div>
+      </div>`;
+  } else if (uvFinal <= 4.5) {
+    diagnosisHTML = `
+      <div style="background:#FFF8E8; border:2px solid var(--yellow); border-radius:20px; padding:28px 32px; text-align:left;">
+        <div style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#9A7000; margin-bottom:8px;">🟡 Diagnosis: Actinic Keratosis Risk</div>
+        <div style="font-size:15px; line-height:1.7; color:var(--dark-brown);">
+          Your moderate UV exposure over a lifetime suggests a risk of <strong>actinic keratosis</strong> — rough, scaly patches caused by years of sun damage that are considered pre-cancerous. These are common and treatable, but require attention. Early-stage actinic keratosis responds well to <strong>cryotherapy</strong> (freezing), topical creams, or photodynamic therapy.
+        </div>
+        <div style="margin-top:12px; font-size:13px; color:#9A7000; font-weight:600;">⚠️ Recommended: See a dermatologist every 6–12 months, use SPF 50+ daily, wear protective clothing outdoors.</div>
+      </div>`;
+  } else if (uvFinal <= 7) {
+    diagnosisHTML = `
+      <div style="background:#FEF0EC; border:2px solid var(--orange); border-radius:20px; padding:28px 32px; text-align:left;">
+        <div style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--orange); margin-bottom:8px;">🟠 Diagnosis: BCC / SCC Likelihood</div>
+        <div style="font-size:15px; line-height:1.7; color:var(--dark-brown);">
+          Your significant cumulative UV exposure places you at elevated risk for <strong>Basal Cell Carcinoma (BCC)</strong> or <strong>Squamous Cell Carcinoma (SCC)</strong>. BCC appears as a pearly, raised bump. SCC looks like a rough, scaly, fast-growing red patch. Both are highly treatable when caught early — typically through <strong>surgical excision</strong>. Left untreated, SCC can spread.
+        </div>
+        <div style="margin-top:12px; font-size:13px; color:var(--orange); font-weight:600;">🔶 Recommended: Immediate dermatologist consultation, biannual skin checks, SPF 50+ daily, UV-protective clothing required.</div>
+      </div>`;
+  } else {
+    diagnosisHTML = `
+      <div style="background:#FBEEEC; border:2px solid var(--red); border-radius:20px; padding:28px 32px; text-align:left;">
+        <div style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--red); margin-bottom:8px;">🔴 Diagnosis: Melanoma Risk</div>
+        <div style="font-size:15px; line-height:1.7; color:var(--dark-brown);">
+          Your high lifetime UV exposure puts you at significant risk for <strong>malignant melanoma</strong> — the most dangerous form of skin cancer. Melanoma can develop from existing moles or appear as new dark, irregular spots. Treatment may involve <strong>biopsy, surgical removal, immunotherapy, or radiation</strong> depending on staging. Early detection is critical — survival rates drop sharply in later stages.
+        </div>
+        <div style="margin-top:12px; font-size:13px; color:var(--red); font-weight:600;">🔴 Recommended: Urgent dermatologist evaluation, monthly self-exams using ABCDE, aggressive sun avoidance, SPF 50+ every day without exception.</div>
+      </div>`;
+  }
+  document.getElementById('diagnosis-panel').innerHTML = diagnosisHTML;
+
+  goTo('screen-final');
+}
+
+function resetGame() {
+  state = {
+    character: 'toby', charEmoji: '🧒',
+    uvScore: 0, currentScenarioIndex: 0,
+    currentLevel: 1, answeredCorrectly: 0, totalAnswered: 0,
+    moleScore: 0, moleAnswered: 0, abcdeDone: false
+  };
+  document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+  const btn = document.getElementById('btn-start-game');
+  btn.style.opacity = '0.4';
+  btn.style.pointerEvents = 'none';
+  goTo('screen-landing');
+}
+
+// Init UV meter on load
+window.addEventListener('load', () => {
+  updateUVMeter();
+});
+</script>
+</body>
+</html>
